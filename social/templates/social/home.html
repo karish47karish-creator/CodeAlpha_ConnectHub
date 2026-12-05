@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConnectHub - Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5ff;
+            color: #333;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: #3949ab;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 27px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .logout-form {
+            display: inline;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #3949ab;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome {
+            background: white;
+            margin: 30px auto;
+            max-width: 1000px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .welcome h2 {
+            color: #3949ab;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .create-btn {
+            display: inline-block;
+            background: #3949ab;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .create-btn:hover {
+            background: #283593;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            max-width: 650px;
+            margin: 15px auto;
+            text-align: center;
+        }
+
+        .messages p {
+            background: #e4eaff;
+            color: #283593;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* POSTS */
+
+        .feed {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .feed h2 {
+            color: #3949ab;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .username {
+            color: #3949ab;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .username:hover {
+            text-decoration: underline;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #f5f5f5;
+        }
+
+        .caption {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        /* LIKE BUTTON */
+
+        .like-form {
+            margin: 12px 0;
+        }
+
+        .like-btn {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .like-btn:hover {
+            background: #283593;
+        }
+
+        .like-count {
+            color: #555;
+            margin-left: 8px;
+        }
+
+        /* COMMENTS */
+
+        .comments {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .comments h3 {
+            color: #3949ab;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .comment {
+            background: #f3f5ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .comment strong {
+            color: #3949ab;
+        }
+
+        .comment p {
+            margin-top: 5px;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .comment-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .comment-form button {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        /* DELETE BUTTON */
+
+        .delete-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #c62828;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #3949ab;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .welcome {
+                margin: 20px 15px;
+            }
+
+            .welcome h2 {
+                font-size: 23px;
+            }
+
+            .comment-form {
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <h1>ConnectHub</h1>
+
+    <nav>
+
+        <a href="{% url 'home' %}">Home</a>
+
+        {% if request.user.is_authenticated %}
+
+            <a href="{% url 'profile' %}">My Profile</a>
+
+            <a href="{% url 'create_post' %}">Create Post</a>
+
+            <form method="POST" action="{% url 'logout' %}"
+                  class="logout-form">
+
+                {% csrf_token %}
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+
+            <a href="{% url 'register' %}">Register</a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+
+<!-- MESSAGES -->
+
+{% if messages %}
+
+    <div class="messages">
+
+        {% for message in messages %}
+
+            <p>{{ message }}</p>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
+
+<!-- WELCOME SECTION -->
+
+<section class="welcome">
+
+    {% if request.user.is_authenticated %}
+
+        <h2>Welcome to ConnectHub, {{ request.user.username }}!</h2>
+
+        <p>Share your moments and connect with people.</p>
+
+        <a href="{% url 'create_post' %}" class="create-btn">
+            + Create New Post
+        </a>
+
+    {% else %}
+
+        <h2>Welcome to ConnectHub!</h2>
+
+        <p>Join our community and share your moments with everyone.</p>
+
+        <a href="{% url 'login' %}" class="create-btn">
+            Login to Connect
+        </a>
+
+    {% endif %}
+
+</section>
+
+
+<!-- POSTS FEED -->
+
+<section class="feed">
+
+    <h2>Explore Posts</h2>
+
+    {% for post in posts %}
+
+        <div class="post-card">
+
+            <!-- POST USER -->
+
+            <div class="post-header">
+
+                <a class="username"
+                   href="{% if request.user.is_authenticated %}{% url 'user_profile' post.user.username %}{% else %}{% url 'login' %}{% endif %}">
+
+                    @{{ post.user.username }}
+
+                </a>
+
+            </div>
+
+
+            <!-- POST IMAGE -->
+
+            <img class="post-image"
+                 src="{{ post.image.url }}"
+                 alt="Post image">
+
+
+            <!-- POST CAPTION -->
+
+            <p class="caption">
+                {{ post.caption }}
+            </p>
+
+
+            <!-- LIKE BUTTON -->
+
+            <div>
+
+                {% if request.user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'like_post' post.id %}"
+                          class="like-form">
+
+                        {% csrf_token %}
+
+                        {% if post.is_liked %}
+
+                            <button type="submit" class="like-btn">
+                                ❤️ Unlike
+                            </button>
+
+                        {% else %}
+
+                            <button type="submit" class="like-btn">
+                                🤍 Like
+                            </button>
+
+                        {% endif %}
+
+                        <span class="like-count">
+                            {{ post.like_count }} Likes
+                        </span>
+
+                    </form>
+
+                {% else %}
+
+                    <p>{{ post.like_count }} Likes</p>
+
+                    <a href="{% url 'login' %}">Login to Like</a>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- COMMENTS -->
+
+            <div class="comments">
+
+                <h3>Comments</h3>
+
+                {% for comment in post.comment_set.all %}
+
+                    <div class="comment">
+
+                        <strong>{{ comment.user.username }}</strong>
+
+                        <p>{{ comment.text }}</p>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No comments yet.</p>
+
+                {% endfor %}
+
+
+                {% if request.user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'add_comment' post.id %}"
+                          class="comment-form">
+
+                        {% csrf_token %}
+
+                        <input
+                            type="text"
+                            name="comment"
+                            placeholder="Write a comment..."
+                            required
+                        >
+
+                        <button type="submit">
+                            Post
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p>
+                        <a href="{% url 'login' %}">
+                            Login to comment
+                        </a>
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- DELETE OWN POST -->
+
+            {% if request.user == post.user %}
+
+                <form method="POST"
+                      action="{% url 'delete_post' post.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="delete-btn">
+                        Delete Post
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="post-card">
+            <p style="text-align:center;">
+                No posts available. Be the first to share something!
+            </p>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 ConnectHub. Connect • Share • Explore</p>
+
+</footer>
+
+</body>
+</html>

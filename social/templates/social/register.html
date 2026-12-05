@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectHub - Sign Up</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'social/style.css' %}">
+</head>
+<body>
+    <div class="welcome">
+        <h2>Join ConnectHub!</h2>
+        <p>Create your account and connect with friends.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <p>
+                <input type="text" name="username"
+                placeholder="Username" required>
+            </p>
+            <p>
+                <input type="email" name="email"
+                placeholder="Email Address" required>
+            </p>
+            <p>
+                <input type="password" name="password"
+                placeholder="Password" required>
+            </p>
+            <button type="submit">Create Account</button>
+        </form>
+
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

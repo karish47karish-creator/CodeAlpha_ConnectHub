@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectHub - My Profile</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'social/style.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .profile-container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2878e8;
+        }
+
+        .profile-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        textarea {
+            width: 90%;
+            height: 80px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #2878e8;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #2878e8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <h1>My Profile</h1>
+
+        {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}"
+                 class="profile-picture"
+                 alt="Profile Picture">
+        {% else %}
+            <p>No profile picture uploaded yet.</p>
+        {% endif %}
+
+        <h2>{{ request.user.username }}</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <p>
+                <textarea name="bio"
+                    placeholder="Write something about yourself"
+                    maxlength="300">{{ profile.bio }}</textarea>
+            </p>
+
+            <p>
+                <label>Choose Profile Picture</label><br><br>
+                <input type="file" name="profile_picture" accept="image/*">
+            </p>
+
+            <button type="submit">Update Profile</button>
+        </form>
+
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+
+        <br>
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

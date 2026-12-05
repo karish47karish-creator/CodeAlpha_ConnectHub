@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ConnectHub - User Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5ff;
+            color: #333;
+        }
+
+        header {
+            background: #3949ab;
+            color: white;
+            padding: 18px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 35px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #ddd;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #e8eaff;
+            color: #3949ab;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            margin: auto;
+        }
+
+        h2 {
+            color: #3949ab;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 45px;
+            margin: 25px 0;
+        }
+
+        .stats strong {
+            font-size: 22px;
+            color: #3949ab;
+        }
+
+        .stats p {
+            margin-top: 5px;
+            color: #666;
+        }
+
+        button {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #283593;
+        }
+
+        .post {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .post img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #3949ab;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ConnectHub</h1>
+</header>
+
+<div class="container">
+
+    <div class="avatar">
+        {{ profile_user.username|first|upper }}
+    </div>
+
+    <h2>{{ profile_user.username }}</h2>
+
+    <div class="stats">
+
+        <div>
+            <strong>{{ posts.count }}</strong>
+            <p>Posts</p>
+        </div>
+
+        <div>
+            <strong>{{ followers_count }}</strong>
+            <p>Followers</p>
+        </div>
+
+        <div>
+            <strong>{{ following_count }}</strong>
+            <p>Following</p>
+        </div>
+
+    </div>
+
+    {% if profile_user != request.user %}
+
+        <form method="POST"
+              action="{% url 'follow_user' profile_user.username %}">
+
+            {% csrf_token %}
+
+            {% if is_following %}
+                <button type="submit">Unfollow</button>
+            {% else %}
+                <button type="submit">Follow</button>
+            {% endif %}
+
+        </form>
+
+    {% else %}
+
+        <p>This is your profile.</p>
+
+    {% endif %}
+
+    <h2>User Posts</h2>
+
+    {% for post in posts %}
+
+        <div class="post">
+
+            <img src="{{ post.image.url }}" alt="Post image">
+
+            <p>{{ post.caption }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No posts yet.</p>
+
+    {% endfor %}
+
+    <a class="back" href="{% url 'home' %}">
+        Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>
